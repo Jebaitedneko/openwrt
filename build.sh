@@ -6,7 +6,7 @@ SCRIPT_DIR=$(cd -- "$(dirname -- "$0")" && pwd)
 DEVICES="dlink_aquila-pro-ai-m30-a1 jiorouter_ax6000-jidu6j01"
 
 PACKAGES_FROM_FIRMWARE_SELECTOR="apk-mbedtls base-files ca-bundle dnsmasq dropbear firewall4 fitblk fstools kmod-crypto-hw-safexcel kmod-gpio-button-hotplug kmod-leds-gpio kmod-nft-offload libc libgcc libustream-mbedtls logd mtd netifd nftables odhcp6c odhcpd-ipv6only ppp ppp-mod-pppoe procd-ujail uboot-envtools uci uclient-fetch urandom-seed urngd wpad-basic-mbedtls luci luci-app-attendedsysupgrade"
-MY_PACKAGES="luci-app-adblock-fast gawk grep sed coreutils-sort dnsmasq-full ipset libnettle8 libnetfilter-conntrack3 ip6tables-mod-nat kmod-ipt-nat6 kmod-nfnetlink-queue kmod-nft-queue luci-app-sqm btop"
+MY_PACKAGES="luci-app-adblock-fast gawk grep sed coreutils-sort dnsmasq-full ipset libnettle8 libnetfilter-conntrack3 ip6tables-mod-nat kmod-ipt-nat6 kmod-nfnetlink-queue kmod-nft-queue kmod-tun tailscale luci-app-tailscale-community luci-app-sqm btop"
 PACKAGES="$PACKAGES_FROM_FIRMWARE_SELECTOR $MY_PACKAGES"
 
 COMMON_CFLAGS="-O3 -pipe -fno-caller-saves -fno-plt -fno-semantic-interposition -funroll-loops -fgraphite-identity -floop-nest-optimize -fsched-pressure -fipa-pta -fno-conserve-stack"
