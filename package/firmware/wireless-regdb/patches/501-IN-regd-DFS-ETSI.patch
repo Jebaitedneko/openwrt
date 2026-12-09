@@ -1,0 +1,28 @@
+Set the DFS region for India (IN) to ETSI and restore 160 MHz support
+in the lower 5 GHz band.
+
+India allows operation on DFS channels, but its regulatory database entry
+does not specify a DFS region. Without one the kernel refuses to run DFS,
+which prevents using 160 MHz on the channels that require DFS in India.
+
+The 2019 sync with G.S.R. 1048(E) split the previous 5150-5350 MHz @160
+rule into separate 80 MHz rules with different power limits and DFS
+requirements. Add AUTO-BW to those rules so the kernel can combine them
+again for a 160 MHz channel while retaining the per-sub-band limits.
+
+--- a/db.txt
++++ b/db.txt
+@@ -1009,10 +1009,10 @@
+ # Source:
+ # https://dot.gov.in/spectrummanagement/delicensing-24-24835-ghz-band-gsr-45-e-5150-5350-ghz-gsr-46-e-and-5725-5875-ghz
+ # https://dot.gov.in/spectrummanagement/license-exemption-5-ghz-gsr-1048e-dated-22102018
+-country IN:
++country IN: DFS-ETSI
+ 	(2402 - 2482 @ 40), (30)
+-	(5150 - 5250 @ 80), (30)
+-	(5250 - 5350 @ 80), (24), DFS
++	(5150 - 5250 @ 80), (30), AUTO-BW
++	(5250 - 5350 @ 80), (24), DFS, AUTO-BW
+ 	(5470 - 5725 @ 160), (24), DFS
+ 	(5725 - 5875 @ 80), (30)
+ 	(5925 - 6425 @ 320), (24), NO-OUTDOOR
