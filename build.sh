@@ -96,8 +96,8 @@ scripts/feeds install -a
 generate_config
 
 PROCS=$(nproc --all)
-time make download -j$((PROCS * 2)) # V=1 or V=sc or V=s
-time make world -j"$PROCS" V=s # V=1 or V=sc or V=s
+time make download -j$((PROCS * 2)) V=sc # V=1 or V=sc or V=s
+time make world -j"$PROCS" V=sc # V=1 or V=sc or V=s
 
 if [ -n "${CCACHE_DIR:-}" ]; then
     ccache -s || true
